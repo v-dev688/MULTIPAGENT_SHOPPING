@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enterprise Multi-Agent Support</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Enterprise Multi-Agent Support</h1>
+          <div class="stack-pills">
+            <span class="pill">LangGraph</span>
+            <span class="pill">Bedrock</span>
+            <span class="pill">Pinecone</span>
+            <span class="pill">Human Approval</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-badge"><span class="dot"></span> Console ready</span>
+        <button id="new" class="btn-outline" type="button">New case</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel chat-panel">
+        <div class="panel-head">
+          <h2>Customer chat</h2>
+          <span id="threadId" class="meta">No active case</span>
+        </div>
+
+        <div id="chat" class="chat">
+          <div class="bubble ai">
+            Welcome! Ask about an order status, refund, or store policy.
+          </div>
+        </div>
+
+        <div id="prompts" class="prompts">
+          <button type="button" class="chip" data-q="Where is ORD-1002?">Where is ORD-1002?</button>
+          <button type="button" class="chip" data-q="Refund ORD-1002">Refund ORD-1002</button>
+          <button type="button" class="chip" data-q="What is your return policy?">Return policy</button>
+        </div>
+
+        <div id="approval" class="approval hidden">
+          <div class="approval-head">
+            <strong>Human review required</strong>
+            <span class="approval-tag">Action paused</span>
+          </div>
+          <p id="approvalText" class="approval-text"></p>
+          <div class="approval-actions">
+            <button id="yes" class="btn-approve" type="button">Approve refund</button>
+            <button id="no" class="btn-reject" type="button">Reject</button>
+          </div>
+        </div>
+
+        <form id="form" class="composer">
+          <input
+            id="question"
+            type="text"
+            placeholder="Ask about ORD-1002, refunds, or policy..."
+            maxlength="2000"
+            autocomplete="off"
+            required
+          >
+          <button id="send" class="btn-primary" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="panel trace-panel">
+        <div class="panel-head">
+          <h2>Agent execution trace</h2>
+          <span id="eventCount" class="count-badge">0 events</span>
+        </div>
+
+        <div id="events" class="events">
+          <div class="empty-state">Agent events will appear here once you send a message.</div>
+        </div>
+
+        <div class="hint">
+          Demo data is seeded from <code>data/orders.json</code> and <code>data/policies.json</code>.
+          Inspect records:
+          <a href="/api/orders" target="_blank" rel="noopener">/api/orders</a> ·
+          <a href="/api/knowledge" target="_blank" rel="noopener">/api/knowledge</a>.
+          Refunds modify demo data only.
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
